@@ -1,0 +1,20 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# large inputs: download from the sources named in each module README
+XML/
+homberger_1000_customer_instances/
+Dataset/
+
+# trained weights and archives
+**/results/models/
+*.pt
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
