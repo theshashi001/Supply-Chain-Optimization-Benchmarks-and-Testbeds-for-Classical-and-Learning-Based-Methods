@@ -1,6 +1,6 @@
 # Supply Chain Optimization: Benchmarks and Testbeds for Classical and Learning-Based Methods
 
-**Author:** Shashi Tiwari (B.Tech, Computer Science and Engineering, 2026) · **Contact:** _add email / LinkedIn_
+**Author:** Shashi Tiwari (B.Tech, Computer Science and Engineering, 2026) · **Contact:** sht2874510@gmail.com
 
 ## Abstract
 
