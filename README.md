@@ -29,6 +29,7 @@ The following five projects constitute the core research modules of this initiat
 
 ## Research Modules
 
+
 | Phase | Research Project | Repository |
 |---|---|---|
 | Phase 1 | Demand Forecasting and Inventory Planning | [View Repository](https://github.com/theshashi001/Demand-Forecasting-and-Inventory-Planning-on-Retail-Data) |
@@ -36,6 +37,7 @@ The following five projects constitute the core research modules of this initiat
 | Phase 3 | Job-Shop Scheduling and Production Optimization | [View Repository](https://github.com/theshashi001/Job-Shop-Scheduling-A-Benchmark-of-Heuristic-Metaheuristic-Constraint-Programming-and-RL-Methods) |
 | Phase 4 | Multi-Echelon Inventory Control | [View Repository](https://github.com/theshashi001/Multi-Echelon-Inventory-Control-A-Simulation-Testbed-for-Classical-and-RL-Policies) |
 | Phase 5 | Supplier Selection and Supply-Risk Analytics | [View Repository](https://github.com/theshashi001/Supplier-Selection-and-Supply-Risk-Analytics-An-MCDM-ML-Network-and-Portfolio-Pipeline) |
+
 
 Each repository provides detailed implementation documentation, experimental results, and module-specific audit findings. This central repository provides the consolidated perspective across all five research areas.
 
