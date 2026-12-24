@@ -26,13 +26,16 @@ An important contribution of this initiative is its emphasis on experimental val
 
 The following five projects constitute the core research modules of this initiative. Each project has its own repository and development history.
 
-| Module | Research Area | Independent Repository |
+
+## Research Modules
+
+| Phase | Research Project | Repository |
 |---|---|---|
-| 01 | Demand Forecasting and Inventory Planning | [View Repository](https://github.com/theshashi001/Demand-Forecasting-and-Inventory-Planning-on-Retail-Data) |
-| 02 | Vehicle Routing and Transportation Optimization | [View Repository](https://github.com/theshashi001/Vehicle-Routing-A-Benchmark-of-Classical-Metaheuristic-and-Learning-Based-Solvers) |
-| 03 | Job-Shop Scheduling and Production Optimization | [View Repository](https://github.com/theshashi001/Job-Shop-Scheduling-A-Benchmark-of-Heuristic-Metaheuristic-Constraint-Programming-and-RL-Methods) |
-| 04 | Multi-Echelon Inventory Control | [View Repository](https://github.com/theshashi001/Multi-Echelon-Inventory-Control-A-Simulation-Testbed-for-Classical-and-RL-Policies) |
-| 05 | Supplier Selection and Supply-Risk Analytics | [View Repository](https://github.com/theshashi001/Supplier-Selection-and-Supply-Risk-Analytics-An-MCDM-ML-Network-and-Portfolio-Pipeline) |
+| Phase 1 | Demand Forecasting and Inventory Planning | [View Repository](https://github.com/theshashi001/Demand-Forecasting-and-Inventory-Planning-on-Retail-Data) |
+| Phase 2 | Vehicle Routing and Transportation Optimization | [View Repository](https://github.com/theshashi001/Vehicle-Routing-A-Benchmark-of-Classical-Metaheuristic-and-Learning-Based-Solvers) |
+| Phase 3 | Job-Shop Scheduling and Production Optimization | [View Repository](https://github.com/theshashi001/Job-Shop-Scheduling-A-Benchmark-of-Heuristic-Metaheuristic-Constraint-Programming-and-RL-Methods) |
+| Phase 4 | Multi-Echelon Inventory Control | [View Repository](https://github.com/theshashi001/Multi-Echelon-Inventory-Control-A-Simulation-Testbed-for-Classical-and-RL-Policies) |
+| Phase 5 | Supplier Selection and Supply-Risk Analytics | [View Repository](https://github.com/theshashi001/Supplier-Selection-and-Supply-Risk-Analytics-An-MCDM-ML-Network-and-Portfolio-Pipeline) |
 
 Each repository provides detailed implementation documentation, experimental results, and module-specific audit findings. This central repository provides the consolidated perspective across all five research areas.
 
