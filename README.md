@@ -4,10 +4,10 @@
 
 ## Abstract
 
-This repository studies four decision problems along a supply chain: vehicle routing, job-shop scheduling,
-multi-echelon inventory control, and supplier selection. Each module combines a data pipeline or simulator, strong
+This repository studies five decision problems along a supply chain: demand forecasting with inventory planning,
+vehicle routing, job-shop scheduling, multi-echelon inventory control, and supplier selection. Each module combines a data pipeline or simulator, strong
 classical baselines, and learning-based or hybrid methods, and uses public benchmark instances where they exist
-(CVRPLIB, Homberger, and the classical job-shop sets). Across the modules the classical solvers (OR-Tools, base-stock
+(M5, CVRPLIB, Homberger, and the classical job-shop sets). Across the modules the classical solvers (OR-Tools, base-stock
 control, MCDM methods) are reliable, and the learning-based components do not yet outperform them. I audited my own
 code and results before publishing: each module README states which results hold, which do not, and why, with
 scripts that regenerate every quoted number.
@@ -16,19 +16,21 @@ scripts that regenerate every quoted number.
 
 | Module | Problem | Main result that holds | Main finding of the audit |
 |---|---|---|---|
-| [01 Transportation](01_Transportation_VRP) | CVRP, VRPTW | OR-Tools gives the best complete solutions (mean distance 32,293, 2.7% below greedy + 2-opt on four instances) | The PPO-based solutions use 10 to 24 routes where 25 to 34 are required, so they leave customers unserved |
-| [02 Production scheduling](02_Production_Scheduling) | Job-shop scheduling | CP-SAT solves all eight small instances to proven optimality in at most 5.5 s | Other methods search a restricted encoding (gaps above 110%); the energy objective is an exact linear function of makespan |
-| [03 Inventory simulation](03_End_to_End_RL_Simulation) | Four-echelon inventory control | Base stock reaches 99.2% service at cost 20,701; a corrected simulator (`src_v2`) with tests, on which a simple learned policy reaches 99.3% service at cost 56,636 | The original RL agents match a never-order policy (about 1.45% service); the original simulator never cleared upstream backlog (inflating (s,S) cost 23-fold) and leaked future demand |
-| [04 Supplier selection](04_Supplier_Selection) | Supplier ranking, risk, sourcing | MCDM pipeline runs end to end (AHP consistency ratio 0.032); a leak-free time-split backtest in which past mean on-time delivery ranks future delivery at Spearman 0.985 and ridge regression cuts its error by about a quarter | The original ML ranking was circular (R² = 1.0000); risk AUC fell from 0.998 to 0.86 without label-defining columns; the network is random; future disruptions are unpredictable by construction (AUC 0.553) |
+| [01 Demand and inventory](01_Demand_Inventory) | Retail demand forecasting, inventory planning | Pipeline with five model families (ARIMA, Prophet, XGBoost, LightGBM, LSTM) and EOQ / safety-stock policies on M5 | The reported accuracy is invalid: scores were computed against a forecast file, the main model trained on 4 days, and the significance tests used simulated residuals |
+| [02 Transportation](02_Transportation_VRP) | CVRP, VRPTW | OR-Tools gives the best complete solutions (mean distance 32,293, 2.7% below greedy + 2-opt on four instances) | The PPO-based solutions use 10 to 24 routes where 25 to 34 are required, so they leave customers unserved |
+| [03 Production scheduling](03_Production_Scheduling) | Job-shop scheduling | CP-SAT solves all eight small instances to proven optimality in at most 5.5 s | Other methods search a restricted encoding (gaps above 110%); the energy objective is an exact linear function of makespan |
+| [04 Inventory simulation](04_End_to_End_RL_Simulation) | Four-echelon inventory control | Base stock reaches 99.2% service at cost 20,701; a corrected simulator (`src_v2`) with tests, on which a simple learned policy reaches 99.3% service at cost 56,636 | The original RL agents match a never-order policy (about 1.45% service); the original simulator never cleared upstream backlog (inflating (s,S) cost 23-fold) and leaked future demand |
+| [05 Supplier selection](05_Supplier_Selection) | Supplier ranking, risk, sourcing | MCDM pipeline runs end to end (AHP consistency ratio 0.032); a leak-free time-split backtest in which past mean on-time delivery ranks future delivery at Spearman 0.985 and ridge regression cuts its error by about a quarter | The original ML ranking was circular (R² = 1.0000); risk AUC fell from 0.998 to 0.86 without label-defining columns; the network is random; future disruptions are unpredictable by construction (AUC 0.553) |
 
 ## Status of the corrections
 
 | Module | Audit of original results | Corrected re-run | Still open |
 |---|---|---|---|
-| 01 Transportation | Done (feasibility bound, fair comparison, figures reviewed) | Not yet | RL environment fix, optimal-solution gaps |
-| 02 Scheduling | Done (gap to optimum, energy identity, figures reviewed) | Not yet | Operation-level decoder, standard dispatching rules |
-| 03 Inventory simulation | Done (never-order reference, leak and backlog tests) | Done: corrected simulator with tests, classical policies and one learned policy | PPO, A2C and DDPG retraining (needs PyTorch) |
-| 04 Supplier selection | Done (circularity, leakage, random network) | Done for ranking and risk (time-split backtest) | Network, portfolio, real data |
+| 01 Demand and inventory | Done (forecast-file scoring, `dropna` effect, simulated tests, LP costs) | Not yet | Time-based holdout with baselines, valid tests, corrected optimiser |
+| 02 Transportation | Done (feasibility bound, fair comparison, figures reviewed) | Not yet | RL environment fix, optimal-solution gaps |
+| 03 Scheduling | Done (gap to optimum, energy identity, figures reviewed) | Not yet | Operation-level decoder, standard dispatching rules |
+| 04 Inventory simulation | Done (never-order reference, leak and backlog tests) | Done: corrected simulator with tests, classical policies and one learned policy | PPO, A2C and DDPG retraining (needs PyTorch) |
+| 05 Supplier selection | Done (circularity, leakage, random network) | Done for ranking and risk (time-split backtest) | Network, portfolio, real data |
 
 ## What this repository is, and is not
 
@@ -50,7 +52,7 @@ scripts, so stochastic results vary between runs.
 
 | Update | Focus |
 |---|---|
-| 1 | Fix the defects found in the audit: RL environment feasibility (module 01), backlog mechanics and forecast leak (03), label leakage and tier binning (04), degenerate energy objective (02); add seeds and config files |
+| 1 | Rebuild phase 1 evaluation (time-based holdout, baselines, real-error tests) and fix the defects found in the audit: RL environment feasibility (module 02), backlog mechanics and forecast leak (04), label leakage and tier binning (05), degenerate energy objective (03); add seeds and config files |
 | 2 | A common evaluation protocol: gaps to optimal or best-known values, several seeds, confidence intervals, identical test sets |
 | 3 | Stronger learning baselines (attention-based routing, graph-based dispatching, action-normalised inventory agents) and real or validated data for module 04 |
 | 4 | A cross-module study on the common protocol, including negative results |
